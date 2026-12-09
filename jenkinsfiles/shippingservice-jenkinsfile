@@ -9,7 +9,7 @@ pipeline {
         }
         stage('Checkout from Git') {
             steps {
-                git branch: 'master', url: 'https://github.com/gsharma1298/micro-service.git'
+                git branch: 'master', url: 'https://github.com/chetankoshti528/micro-service.git'
             }
         }
         stage("Docker Image Build") {
@@ -42,8 +42,8 @@ aws ecr get-login-password --region ap-south-1 | docker login --username AWS --p
         stage('Update Deployment file') {
             environment {
                 GIT_REPO_NAME = "micro-service"
-                GIT_EMAIL = "gsharma1298@gmail.com"
-                GIT_USER_NAME = "gsharma1298"
+                GIT_EMAIL = "chetankoshti.ra@gmail.com"
+                GIT_USER_NAME = "chetankoshti528"
                 IMAGE_NAME = "shippingservice"
                 REPO_URL = "253291597598.dkr.ecr.ap-south-1.amazonaws.com/shippingservice"
                 YAML_FILE = "shippingservice.yaml"
